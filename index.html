@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriel Castanon Animation Portfolio</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+    }
+
+    header {
+        background: linear-gradient(135deg, #111827, #1e3a8a);
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    header h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    header p {
+        font-size: 18px;
+        color: #dbeafe;
+    }
+
+    nav {
+        position: sticky;
+        top: 0;
+        background: #020617;
+        padding: 15px;
+        text-align: center;
+        z-index: 10;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 12px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: #38bdf8;
+    }
+
+    section {
+        min-height: 450px;
+        padding: 50px 25px;
+        border-bottom: 1px solid #334155;
+    }
+
+    h2 {
+        color: #38bdf8;
+    }
+
+    .card {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 20px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    /* Animation 1 */
+    .pulse-box {
+        width: 120px;
+        height: 120px;
+        background: #22c55e;
+        border-radius: 20px;
+        margin: 30px auto;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.25); opacity: .6; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Animation 2 */
+    .slide-ball {
+        width: 70px;
+        height: 70px;
+        background: #ef4444;
+        border-radius: 50%;
+        animation: slide 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes slide {
+        from { transform: translateX(0); }
+        to { transform: translateX(75vw); }
+    }
+
+    /* Animation 3 */
+    .rotate-card {
+        width: 140px;
+        height: 140px;
+        background: #8b5cf6;
+        margin: 30px auto;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        animation: rotate 4s infinite linear;
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* Animation 4 */
+    .hover-button {
+        display: inline-block;
+        padding: 15px 30px;
+        background: #0ea5e9;
+        color: white;
+        border-radius: 8px;
+        transition: all .4s ease;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .hover-button:hover {
+        background: #f97316;
+        transform: scale(1.15) rotate(-3deg);
+    }
+
+    /* Animation 5 */
+    .typing {
+        width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 3px solid #38bdf8;
+        animation: typing 5s steps(40, end) infinite alternate;
+        font-size: 24px;
+        color: #facc15;
+    }
+
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+
+    /* Canvas */
+    canvas {
+        background: #f9a8d4;
+        border: 3px solid white;
+        border-radius: 15px;
+        display: block;
+        margin: 25px auto;
+        max-width: 100%;
+    }
+
+    .restart {
+        display: block;
+        margin: 15px auto;
+        padding: 12px 20px;
+        background: darkgreen;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        background: #020617;
+        color: #94a3b8;
+    }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Gabriel Castanon Animation Portfolio</h1>
+    <p>Web Animation and Interactivity Course Project</p>
+</header>
+
+<nav>
+    <a href="#pulse">Pulse</a>
+    <a href="#slide">Slide</a>
+    <a href="#rotate">Rotate</a>
+    <a href="#hover">Hover</a>
+    <a href="#typing">Typing</a>
+    <a href="#canvas">Canvas Game</a>
+</nav>
+
+<section id="pulse">
+    <h2>Animation 1: CSS Pulse Effect</h2>
+    <div class="card">
+        <p>This animation uses CSS keyframes to make an element grow and shrink like a breathing effect.</p>
+        <div class="pulse-box"></div>
+    </div>
+</section>
+
+<section id="slide">
+    <h2>Animation 2: CSS Sliding Ball</h2>
+    <div class="card">
+        <p>This animation moves an object across the screen using translateX and keyframes.</p>
+    <div class="slide-ball"></div>
+    </div>
+</section>
+
+<section id="rotate">
+    <h2>Animation 3: Rotating Element</h2>
+    <div class="card">
+        <p>This animation rotates an element continuously using CSS transform and animation timing.</p>
+        <div class="rotate-card">Rotate</div>
+    </div>
+</section>
+
+<section id="hover">
+    <h2>Animation 4: Hover Interaction</h2>
+    <div class="card">
+        <p>This button changes color, size, and angle when the user hovers over it.</p>
+        <div class="hover-button">Hover Over Me</div>
+    </div>
+</section>
+
+<section id="typing">
+    <h2>Animation 5: Typing Text Effect</h2>
+    <div class="card">
+        <p>This animation creates a typing effect using width, overflow, and keyframes.</p>
+        <div class="typing">Web animation makes websites feel alive.</div>
+    </div>
+</section>
+
+<section id="canvas">
+    <h2>Animation 6: HTML5 Canvas Game</h2>
+    <div class="card">
+        <p>Click the moving balls to pop them. This uses JavaScript, Canvas, objects, loops, and mouse events.</p>
+        <canvas id="gameCanvas" width="640" height="350"></canvas>
+        <button class="restart" onclick="restartGame()">Restart Game</button>
+    </div>
+</section>
+
+<section>
+    <h2>Citations</h2>
+    <div class="card">
+        <p>Canvas and JavaScript techniques were based on weekly course lab instructions and HTML5 Canvas concepts.</p>
+        <p>CSS animation concepts used keyframes, transitions, transforms, and hover effects practiced throughout WGD235.</p>
+    </div>
+</section>
+
+<footer>
+    <p>WGD235 Course Project | Gabriel Castanon</p>
+</footer>
+
+<script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let balls = [];
+    let gameOver = false;
+
+    class Ball {
+    constructor(x, y, radius, dx, dy, color) {
+        this.x = x;
+        this.y = y;
+        this.radius = radius;
+        this.dx = dx;
+        this.dy = dy;
+        this.color = color;
+    }
+
+    draw() {
+        ctx.beginPath();
+        ctx.fillStyle = this.color;
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "black";
+        ctx.stroke();
+    }
+
+    update() {
+        this.x += this.dx;
+        this.y += this.dy;
+
+        if (this.x + this.radius > canvas.width || this.x - this.radius < 0) {
+            this.dx = -this.dx;
+            this.color = randomColor();
+        }
+
+        if (this.y + this.radius > canvas.height || this.y - this.radius < 0) {
+            this.dy = -this.dy;
+            this.color = randomColor();
+        }
+
+        this.draw();
+    }
+    }
+
+    function randomColor() {
+        const colors = ["red", "blue", "green", "purple", "orange", "yellow", "cyan", "magenta"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function createBalls() {
+        balls = [
+        new Ball(100, 80, 22, 2, 2, "red"),
+        new Ball(200, 150, 18, -2, 2, "blue"),
+        new Ball(320, 100, 25, 2, -2, "green"),
+        new Ball(450, 220, 20, -2, -2, "purple"),
+        new Ball(540, 140, 23, 2, 2, "orange"),
+        new Ball(300, 260, 19, -2, 2, "yellow")
+    ];
+        gameOver = false;
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (balls.length === 0) {
+        gameOver = true;
+        ctx.fillStyle = "darkgreen";
+        ctx.font = "48px Arial";
+        ctx.fillText("GAME OVER", 170, 150);
+
+        ctx.fillStyle = "red";
+        ctx.font = "32px Arial";
+        ctx.fillText("Score = 6", 240, 200);
+        return;
+    }
+
+        balls.forEach(ball => ball.update());
+        requestAnimationFrame(animate);
+    }
+
+    canvas.addEventListener("mousedown", function(event) {
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = event.clientX - rect.left;
+        const mouseY = event.clientY - rect.top;
+
+    balls = balls.filter(ball => {
+        const distance = Math.sqrt((mouseX - ball.x) ** 2 + (mouseY - ball.y) ** 2);
+        return distance > ball.radius;
+    });
+    });
+
+    function restartGame() {
+        createBalls();
+        animate();
+    }
+
+    createBalls();
+    animate();
+</script>
+
+</body>
+</html>
